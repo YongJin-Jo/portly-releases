@@ -8,12 +8,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Portly — Native Android File Transfer for macOS" />
   <meta property="og:description" content="Plug in your Android. Drag files like Finder. No ADB, no USB Debugging, no Electron bloat." />
-  <meta property="og:image" content="https://yongjin-jo.github.io/portly-releases/assets/hero-main.png" />
+  <meta property="og:image" content="https://yongjin-jo.github.io/portly-releases/assets/hero-main-en.png" />
   <meta property="og:url" content="https://yongjin-jo.github.io/portly-releases/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Portly — Native Android File Transfer for macOS" />
   <meta name="twitter:description" content="Plug in your Android. Drag files like Finder. Native macOS MTP transfer app." />
-  <meta name="twitter:image" content="https://yongjin-jo.github.io/portly-releases/assets/hero-main.png" />
+  <meta name="twitter:image" content="https://yongjin-jo.github.io/portly-releases/assets/hero-main-en.png" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./assets/app-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -764,25 +764,28 @@
       <div class="container">
         <div class="showcase-shell">
           <div class="window-wrap" id="shot-trigger" role="button" tabindex="0" aria-label="Expand screenshot">
-            <img src="./assets/hero-main.png" alt="Portly dual-pane Mac and Android file browser" id="shot-img" />
+            <img src="./assets/hero-main-en.png" alt="Portly dual-pane Mac and Android file browser" id="shot-img" />
           </div>
           <div class="showcase-bar">
             <div class="segmented" role="tablist" aria-label="Switch app view">
               <button class="seg-btn" role="tab" aria-selected="true"
                 data-tab-key="dual"
-                data-src="./assets/hero-main.png"
+                data-src-en="./assets/hero-main-en.png"
+                data-src-ko="./assets/hero-main.png"
                 data-i18n="tabs.dual">
                 Dual-Pane Browser
               </button>
               <button class="seg-btn" role="tab" aria-selected="false"
                 data-tab-key="queue"
-                data-src="./assets/transfer-queue.png"
+                data-src-en="./assets/transfer-queue-en.png"
+                data-src-ko="./assets/transfer-queue.png"
                 data-i18n="tabs.queue">
                 Transfer Queue
               </button>
               <button class="seg-btn" role="tab" aria-selected="false"
                 data-tab-key="dark"
-                data-src="./assets/dark-mode.png"
+                data-src-en="./assets/dark-mode-en.png"
+                data-src-ko="./assets/dark-mode.png"
                 data-i18n="tabs.dark">
                 Dark Mode
               </button>
@@ -983,7 +986,7 @@
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
-    <img src="./assets/hero-main.png" alt="Expanded Portly screenshot" id="lightbox-img" />
+    <img src="./assets/hero-main-en.png" alt="Expanded Portly screenshot" id="lightbox-img" />
   </div>
 
   <script>
@@ -1134,6 +1137,16 @@
     const lightboxImg = document.getElementById('lightbox-img');
     const langBtns = document.querySelectorAll('.lang-btn');
 
+    function syncScreenshot() {
+      const activeTab = document.querySelector(`.seg-btn[data-tab-key="${activeTabKey}"]`);
+      if (!activeTab) return;
+      const src = currentLang === 'ko' ? activeTab.dataset.srcKo : activeTab.dataset.srcEn;
+      shotImg.src = src;
+      shotImg.alt = `Portly — ${activeTab.textContent.trim()}`;
+      shotNote.textContent = I18N[currentLang].tabNotes[activeTabKey] || I18N[currentLang].tabNotes.dual;
+      lightboxImg.src = src;
+    }
+
     function applyLanguage(lang, persist = false) {
       const dict = I18N[lang] || I18N.en;
       currentLang = I18N[lang] ? lang : 'en';
@@ -1150,7 +1163,7 @@
         if (dict[key]) el.innerHTML = dict[key];
       });
 
-      shotNote.textContent = dict.tabNotes[activeTabKey] || dict.tabNotes.dual;
+      syncScreenshot();
 
       document.querySelectorAll('[data-download-label]').forEach((el) => {
         el.textContent = latestVersionTag ? dict.downloadWithVer(latestVersionTag) : dict.downloadDefault;
@@ -1219,10 +1232,7 @@
         tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
         tab.setAttribute('aria-selected', 'true');
         activeTabKey = tab.dataset.tabKey;
-        shotImg.src = tab.dataset.src;
-        shotImg.alt = `Portly — ${tab.textContent.trim()}`;
-        shotNote.textContent = I18N[currentLang].tabNotes[activeTabKey];
-        lightboxImg.src = tab.dataset.src;
+        syncScreenshot();
       });
     });
 
