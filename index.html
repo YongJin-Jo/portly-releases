@@ -235,6 +235,91 @@
       border-color: var(--ink-3);
     }
 
+    .btn-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid #D9C38C;
+      background: #FFF9E9;
+      color: #6B4E08;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-star:hover {
+      background: #FFF3D1;
+      border-color: #C9A959;
+    }
+
+    .btn-star:active { transform: translateY(1px); }
+
+    .btn-star svg {
+      color: #D49A1A;
+      flex-shrink: 0;
+    }
+
+    .star-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(107, 78, 8, 0.10);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-star-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 243, 237, 0.34);
+      background: rgba(245, 243, 237, 0.12);
+      color: #F5F3ED;
+      font-size: 15.5px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-star-dark:hover {
+      background: rgba(245, 243, 237, 0.22);
+      border-color: rgba(245, 243, 237, 0.6);
+    }
+
+    .btn-star-dark:active { transform: translateY(1px); }
+
+    .btn-star-dark svg {
+      color: #F5C84C;
+      flex-shrink: 0;
+    }
+
+    .btn-star-dark .star-count {
+      background: rgba(245, 243, 237, 0.18);
+      color: #F5F3ED;
+    }
+
+    .star-goal-note {
+      margin: 16px auto 0;
+      max-width: 520px;
+      font-size: 13.5px;
+      color: rgba(245, 243, 237, 0.86);
+    }
+
     .hero-meta {
       margin: 0;
       font-size: 13.5px;
@@ -752,6 +837,13 @@
             </svg>
             <span data-download-label>Download for Mac</span>
           </a>
+          <a href="https://github.com/YongJin-Jo/portly-releases" target="_blank" rel="noopener noreferrer" class="btn-star">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span data-i18n="hero.star">Star on GitHub</span>
+            <span class="star-count" data-star-count hidden>0</span>
+          </a>
           <a href="https://github.com/YongJin-Jo/portly-releases/releases" class="btn-secondary" data-i18n="hero.releases">
             Release Notes
           </a>
@@ -965,9 +1057,21 @@
         <div class="cta-card">
           <h2 data-i18n="cta.title">Ready to ditch clunky Android transfers?</h2>
           <p data-i18n="cta.sub">Download Portly and move files between Mac and Android the native way.</p>
-          <a href="https://github.com/YongJin-Jo/portly-releases/releases/latest" class="btn-ivory" data-download-link>
-            <span data-download-label>Download for Mac</span>
-          </a>
+          <div class="cta-actions">
+            <a href="https://github.com/YongJin-Jo/portly-releases/releases/latest" class="btn-ivory" data-download-link>
+              <span data-download-label>Download for Mac</span>
+            </a>
+            <a href="https://github.com/YongJin-Jo/portly-releases" target="_blank" rel="noopener noreferrer" class="btn-star-dark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span data-i18n="cta.star">Star on GitHub</span>
+              <span class="star-count" data-star-count hidden>0</span>
+            </a>
+          </div>
+          <p class="star-goal-note" data-i18n="cta.starNote">
+            Enjoying Portly? Leave a GitHub star to help us reach 75 stars for official Homebrew Cask support!
+          </p>
           <div class="cta-meta" data-release-meta>macOS 14.0+ · Apple Silicon · Automatic Sparkle Updates</div>
         </div>
       </div>
@@ -1000,6 +1104,7 @@
         'hero.title': 'Android file transfer, built for macOS.',
         'hero.sub': 'Plug in your Android phone and drag files like Finder. No ADB, no USB Debugging, no Electron overhead — just a fast native Mac app.',
         'hero.releases': 'Release Notes',
+        'hero.star': 'Star on GitHub',
         'tabs.dual': 'Dual-Pane Browser',
         'tabs.queue': 'Transfer Queue',
         'tabs.dark': 'Dark Mode',
@@ -1049,6 +1154,8 @@
         'faq.a5': 'Portly dynamically links <code>libmtp</code> and <code>libusb</code> (LGPL 2.1) and uses <code>Sparkle</code> (MIT). Full license texts and LGPL relinking instructions are available inside the app via the <strong>Open Source Licenses</strong> menu item.',
         'cta.title': 'Ready to ditch clunky Android transfers?',
         'cta.sub': 'Download Portly and move files between Mac and Android the native way.',
+        'cta.star': 'Star on GitHub',
+        'cta.starNote': 'Enjoying Portly? Leave a GitHub star to help us reach 75 stars for official Homebrew Cask support!',
         'footer.brand': 'Portly — Native Android MTP file transfer for macOS',
         'footer.repo': 'Releases Repo',
         'footer.all': 'All Releases',
@@ -1066,6 +1173,7 @@
         'hero.title': 'Mac과 Android, 케이블만 꽂으면 바로 전송합니다.',
         'hero.sub': 'USB 디버깅도, ADB 설정도 필요 없습니다. Finder처럼 파일을 끌어다 놓고 대용량 영상도 안정적으로 주고받는 macOS 네이티브 앱입니다.',
         'hero.releases': '릴리스 노트',
+        'hero.star': 'GitHub 스타 누르기',
         'tabs.dual': '양면 파일 탐색',
         'tabs.queue': '일괄 전송 대기열',
         'tabs.dark': '다크 모드',
@@ -1115,6 +1223,8 @@
         'faq.a5': '<code>libmtp</code>와 <code>libusb</code>(LGPL 2.1)를 동적 링크로 포함하며 <code>Sparkle</code>(MIT)을 사용합니다. 라이선스 전문과 LGPL 교체 안내는 앱 메뉴의 <strong>오픈소스 라이선스</strong>에서 확인할 수 있습니다.',
         'cta.title': '불편한 Android 파일 전송은 이제 그만.',
         'cta.sub': 'Portly를 내려받아 Mac과 Android 사이에서 네이티브하게 파일을 주고받으세요.',
+        'cta.star': 'GitHub 스타 누르기',
+        'cta.starNote': 'Portly가 마음에 드셨나요? 스타 75개가 모이면 공식 Homebrew Cask에 등록할 수 있습니다. 스타 하나 부탁드려요!',
         'footer.brand': 'Portly — macOS 네이티브 Android MTP 파일 전송 앱',
         'footer.repo': '배포 저장소',
         'footer.all': '전체 릴리스',
@@ -1256,6 +1366,23 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
+
+    // GitHub 저장소 실시간 스타 수 조회
+    (async function fetchRepoStars() {
+      try {
+        const res = await fetch('https://api.github.com/repos/YongJin-Jo/portly-releases', {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) return;
+        const repo = await res.json();
+        if (typeof repo.stargazers_count === 'number') {
+          document.querySelectorAll('[data-star-count]').forEach((el) => {
+            el.textContent = repo.stargazers_count.toLocaleString();
+            el.hidden = false;
+          });
+        }
+      } catch (_) {}
+    })();
 
     // GitHub Releases 최신 DMG 자동 연결
     (async function fetchLatestRelease() {
