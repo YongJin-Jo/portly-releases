@@ -19,6 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg-ivory: #F5F3ED;
@@ -38,17 +40,21 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+      font-family: "Inter", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg-ivory);
       color: var(--ink-1);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+    }
+
+    html[lang="ko"] body {
+      font-family: "Pretendard Variable", Pretendard, "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -99,13 +105,40 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 14px;
       font-weight: 500;
       color: var(--ink-2);
     }
 
     .nav-right a:not(.nav-btn):hover { color: var(--ink-1); }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .lang-btn:hover { color: var(--ink-1); }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink-1);
+      color: #FFFFFF;
+    }
 
     .nav-btn {
       display: inline-flex;
@@ -138,18 +171,18 @@
     .hero h1 {
       margin: 0 auto 18px;
       max-width: 780px;
-      font-size: clamp(38px, 5.8vw, 62px);
+      font-size: clamp(36px, 5.6vw, 60px);
       font-weight: 700;
-      line-height: 1.06;
-      letter-spacing: -0.042em;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
       color: var(--ink-1);
     }
 
     .hero-sub {
       margin: 0 auto 32px;
-      max-width: 580px;
-      font-size: clamp(17px, 2vw, 19.5px);
-      line-height: 1.55;
+      max-width: 590px;
+      font-size: clamp(16.5px, 2vw, 19px);
+      line-height: 1.58;
       color: var(--ink-2);
       letter-spacing: -0.012em;
     }
@@ -289,10 +322,10 @@
 
     .section-head h2 {
       margin: 0 0 12px;
-      font-size: clamp(28px, 3.6vw, 40px);
+      font-size: clamp(27px, 3.6vw, 40px);
       font-weight: 700;
       letter-spacing: -0.035em;
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     .section-head p {
@@ -302,7 +335,7 @@
       line-height: 1.6;
     }
 
-    /* Bento Grid (US indie Mac app layout) */
+    /* Bento Grid */
     .bento {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -335,10 +368,9 @@
       margin: 0;
       font-size: 15px;
       color: var(--ink-2);
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
-    /* Micro visual widgets inside bento cards */
     .micro-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -480,7 +512,7 @@
       margin: 0;
       font-size: 14.5px;
       color: var(--ink-2);
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
     .notice-box {
@@ -502,7 +534,7 @@
       margin: 0;
       font-size: 14.5px;
       color: var(--ink-2);
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
     /* FAQ */
@@ -577,15 +609,15 @@
 
     .cta-card h2 {
       margin: 0 0 12px;
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(27px, 4vw, 40px);
       font-weight: 700;
       letter-spacing: -0.035em;
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     .cta-card p {
       margin: 0 auto 28px;
-      max-width: 480px;
+      max-width: 500px;
       font-size: 16.5px;
       color: rgba(245, 243, 237, 0.84);
     }
@@ -691,10 +723,14 @@
         <span>Portly</span>
       </a>
       <nav class="nav-right" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#setup">Setup</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/YongJin-Jo/portly-releases/releases/latest" class="nav-btn" data-download-link>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#setup" data-i18n="nav.setup">Setup</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+        <a href="https://github.com/YongJin-Jo/portly-releases/releases/latest" class="nav-btn" data-download-link data-i18n="nav.download">
           Download
         </a>
       </nav>
@@ -705,8 +741,8 @@
     <section class="hero">
       <div class="container">
         <img src="./assets/app-icon.png" alt="Portly icon" class="hero-icon" />
-        <h1>Android file transfer, built for macOS.</h1>
-        <p class="hero-sub">
+        <h1 data-i18n="hero.title">Android file transfer, built for macOS.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">
           Plug in your Android phone and drag files like Finder. No ADB, no USB Debugging, no Electron overhead — just a fast native Mac app.
         </p>
         <div class="hero-actions">
@@ -716,7 +752,7 @@
             </svg>
             <span data-download-label>Download for Mac</span>
           </a>
-          <a href="https://github.com/YongJin-Jo/portly-releases/releases" class="btn-secondary">
+          <a href="https://github.com/YongJin-Jo/portly-releases/releases" class="btn-secondary" data-i18n="hero.releases">
             Release Notes
           </a>
         </div>
@@ -733,18 +769,21 @@
           <div class="showcase-bar">
             <div class="segmented" role="tablist" aria-label="Switch app view">
               <button class="seg-btn" role="tab" aria-selected="true"
+                data-tab-key="dual"
                 data-src="./assets/hero-main.png"
-                data-note="Browse your Mac and Android storage side by side, then drag files directly between panes or Finder.">
+                data-i18n="tabs.dual">
                 Dual-Pane Browser
               </button>
               <button class="seg-btn" role="tab" aria-selected="false"
+                data-tab-key="queue"
                 data-src="./assets/transfer-queue.png"
-                data-note="Track multi-gigabyte video and photo batches with real-time throughput, cancel, and per-item retry.">
+                data-i18n="tabs.queue">
                 Transfer Queue
               </button>
               <button class="seg-btn" role="tab" aria-selected="false"
+                data-tab-key="dark"
                 data-src="./assets/dark-mode.png"
-                data-note="Native AppKit tables adapt automatically to macOS Light & Dark Mode with full keyboard navigation.">
+                data-i18n="tabs.dark">
                 Dark Mode
               </button>
             </div>
@@ -759,15 +798,15 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <h2>Designed to feel like it shipped with your Mac</h2>
-          <p>Everything you need to move photos, 4K clips, and folders between macOS and Android — without touching developer settings.</p>
+          <h2 data-i18n="features.title">Designed to feel like it shipped with your Mac</h2>
+          <p data-i18n="features.sub">Everything you need to move photos, 4K clips, and folders between macOS and Android — without touching developer settings.</p>
         </div>
 
         <div class="bento">
           <article class="bento-card span-7">
             <div>
-              <h3>Real-time batch transfer queue</h3>
-              <p>Queue up entire folders and multi-gigabyte videos over serialized USB MTP. Watch exact byte progress and speed, cancel individual transfers, or retry failed items without starting over.</p>
+              <h3 data-i18n="features.queue.title">Real-time batch transfer queue</h3>
+              <p data-i18n="features.queue.desc">Queue up entire folders and multi-gigabyte videos over serialized USB MTP. Watch exact byte progress and speed, cancel individual transfers, or retry failed items without starting over.</p>
             </div>
             <div class="micro-panel" aria-hidden="true">
               <div class="transfer-demo-top">
@@ -786,37 +825,37 @@
 
           <article class="bento-card span-5">
             <div>
-              <h3>Zero ADB. Zero USB Debugging.</h3>
-              <p>Never dig into Android Developer Options. Unlock your phone, pick <strong>File Transfer</strong> on the USB prompt, and Portly connects right away.</p>
+              <h3 data-i18n="features.noadb.title">Zero ADB. Zero USB Debugging.</h3>
+              <p data-i18n-html="features.noadb.desc">Never dig into Android Developer Options. Unlock your phone, pick <strong>File Transfer</strong> on the USB prompt, and Portly connects right away.</p>
             </div>
             <div class="pill-row">
-              <span class="spec-pill">Standard MTP</span>
-              <span class="spec-pill muted">No root</span>
-              <span class="spec-pill muted">No phone app</span>
+              <span class="spec-pill" data-i18n="pills.mtp">Standard MTP</span>
+              <span class="spec-pill muted" data-i18n="pills.noroot">No root</span>
+              <span class="spec-pill muted" data-i18n="pills.noapp">No phone app</span>
             </div>
           </article>
 
           <article class="bento-card span-6">
             <div>
-              <h3>Native Finder ergonomics</h3>
-              <p>Built directly on AppKit <code>NSTableView</code> and SwiftUI. Use standard multi-select shortcuts, inline rename, folder creation, and drag straight to or from Finder windows.</p>
+              <h3 data-i18n="features.finder.title">Native Finder ergonomics</h3>
+              <p data-i18n-html="features.finder.desc">Built directly on AppKit <code>NSTableView</code> and SwiftUI. Use standard multi-select shortcuts, inline rename, folder creation, and drag straight to or from Finder windows.</p>
             </div>
             <div class="shortcut-row" aria-hidden="true">
-              <span class="kbd">⌘</span><span class="kbd-label">Multi-select</span>
-              <span class="kbd">⇧</span><span class="kbd-label">Range</span>
-              <span class="kbd">⏎</span><span class="kbd-label">Rename</span>
+              <span class="kbd">⌘</span><span class="kbd-label" data-i18n="kbd.multi">Multi-select</span>
+              <span class="kbd">⇧</span><span class="kbd-label" data-i18n="kbd.range">Range</span>
+              <span class="kbd">⏎</span><span class="kbd-label" data-i18n="kbd.rename">Rename</span>
             </div>
           </article>
 
           <article class="bento-card span-6">
             <div>
-              <h3>Self-contained DMG &amp; Sparkle updates</h3>
-              <p><code>libmtp</code> and <code>libusb</code> are bundled directly inside <code>Portly.app</code> — no Homebrew required. Sparkle 2 checks for EdDSA-signed updates automatically.</p>
+              <h3 data-i18n="features.bundle.title">Self-contained DMG &amp; Sparkle updates</h3>
+              <p data-i18n-html="features.bundle.desc"><code>libmtp</code> and <code>libusb</code> are bundled directly inside <code>Portly.app</code> — no Homebrew required. Sparkle 2 checks for EdDSA-signed updates automatically.</p>
             </div>
             <div class="pill-row">
-              <span class="spec-pill">Bundled libmtp</span>
+              <span class="spec-pill" data-i18n="pills.libmtp">Bundled libmtp</span>
               <span class="spec-pill muted">Sparkle 2</span>
-              <span class="spec-pill muted">EdDSA Verified</span>
+              <span class="spec-pill muted" data-i18n="pills.eddsa">EdDSA Verified</span>
             </div>
           </article>
         </div>
@@ -826,31 +865,31 @@
     <section class="section" id="setup">
       <div class="container">
         <div class="section-head">
-          <h2>Up and running in 30 seconds</h2>
-          <p>Download the disk image, drop it in Applications, and connect your cable.</p>
+          <h2 data-i18n="setup.title">Up and running in 30 seconds</h2>
+          <p data-i18n="setup.sub">Download the disk image, drop it in Applications, and connect your cable.</p>
         </div>
 
         <ol class="steps">
           <li class="step">
             <span class="step-badge">1</span>
-            <h3>Install the DMG</h3>
-            <p>Download the latest <code>Portly-x.y.z.dmg</code>, open it, and drag <strong>Portly</strong> into your Applications folder.</p>
+            <h3 data-i18n="setup.s1.title">Install the DMG</h3>
+            <p data-i18n-html="setup.s1.desc">Download the latest <code>Portly-x.y.z.dmg</code>, open it, and drag <strong>Portly</strong> into your Applications folder.</p>
           </li>
           <li class="step">
             <span class="step-badge">2</span>
-            <h3>Connect over USB</h3>
-            <p>Unlock your Android device, plug it into your Mac, and choose <strong>File Transfer / Android Auto</strong> in the USB notification.</p>
+            <h3 data-i18n="setup.s2.title">Connect over USB</h3>
+            <p data-i18n-html="setup.s2.desc">Unlock your Android device, plug it into your Mac, and choose <strong>File Transfer / Android Auto</strong> in the USB notification.</p>
           </li>
           <li class="step">
             <span class="step-badge">3</span>
-            <h3>Drag and drop</h3>
-            <p>Close other MTP utilities (such as Android File Transfer or OpenMTP) since MTP allows one active app at a time, then start transferring.</p>
+            <h3 data-i18n="setup.s3.title">Drag and drop</h3>
+            <p data-i18n="setup.s3.desc">Close other MTP utilities (such as Android File Transfer or OpenMTP) since MTP allows one active app at a time, then start transferring.</p>
           </li>
         </ol>
 
         <div class="notice-box">
-          <strong>First launch on macOS (Gatekeeper note)</strong>
-          <p>
+          <strong data-i18n="setup.gatekeeper.title">First launch on macOS (Gatekeeper note)</strong>
+          <p data-i18n-html="setup.gatekeeper.desc">
             Portly is currently distributed with ad-hoc signing (not yet Apple Developer notarized). If macOS warns about an unidentified developer on first launch, open
             <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. After that first approval, Portly and future Sparkle updates open normally.
           </p>
@@ -861,56 +900,56 @@
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
-          <h2>Frequently asked questions</h2>
+          <h2 data-i18n="faq.title">Frequently asked questions</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>Do I need to install Homebrew or libmtp first?</span>
+              <span data-i18n="faq.q1">Do I need to install Homebrew or libmtp first?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n-html="faq.a1">
               No. Release DMGs bundle <code>libmtp</code> and <code>libusb</code> inside <code>Portly.app/Contents/Frameworks</code>, so Portly runs out of the box on any supported Mac without Homebrew.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Does it require USB Debugging or an Android companion app?</span>
+              <span data-i18n="faq.q2">Does it require USB Debugging or an Android companion app?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faq.a2">
               No. Portly speaks standard Media Transfer Protocol (MTP) over USB. You only need to unlock your phone and pick “File Transfer” when plugging in the cable.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>Which Macs are supported?</span>
+              <span data-i18n="faq.q3">Which Macs are supported?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n-html="faq.a3">
               Portly currently supports <strong>Apple Silicon Macs (arm64)</strong> running <strong>macOS 14.0 Sonoma or later</strong>.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>How do automatic updates work?</span>
+              <span data-i18n="faq.q4">How do automatic updates work?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n-html="faq.a4">
               Portly uses Sparkle 2 to check for new releases once a day (or anytime via <strong>Portly → Check for Updates…</strong>). Every update is cryptographically verified with an EdDSA signature before installing.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span>What open-source licenses are included?</span>
+              <span data-i18n="faq.q5">What open-source licenses are included?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n-html="faq.a5">
               Portly dynamically links <code>libmtp</code> and <code>libusb</code> (LGPL 2.1) and uses <code>Sparkle</code> (MIT). Full license texts and LGPL relinking instructions are available inside the app via the <strong>Open Source Licenses</strong> menu item.
             </div>
           </details>
@@ -921,8 +960,8 @@
     <section class="cta-section">
       <div class="container">
         <div class="cta-card">
-          <h2>Ready to ditch clunky Android transfers?</h2>
-          <p>Download Portly and move files between Mac and Android the native way.</p>
+          <h2 data-i18n="cta.title">Ready to ditch clunky Android transfers?</h2>
+          <p data-i18n="cta.sub">Download Portly and move files between Mac and Android the native way.</p>
           <a href="https://github.com/YongJin-Jo/portly-releases/releases/latest" class="btn-ivory" data-download-link>
             <span data-download-label>Download for Mac</span>
           </a>
@@ -934,10 +973,10 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>Portly — Native Android MTP file transfer for macOS</div>
+      <div data-i18n="footer.brand">Portly — Native Android MTP file transfer for macOS</div>
       <div class="footer-links">
-        <a href="https://github.com/YongJin-Jo/portly-releases">Releases Repo</a>
-        <a href="https://github.com/YongJin-Jo/portly-releases/releases">All Releases</a>
+        <a href="https://github.com/YongJin-Jo/portly-releases" data-i18n="footer.repo">Releases Repo</a>
+        <a href="https://github.com/YongJin-Jo/portly-releases/releases" data-i18n="footer.all">All Releases</a>
         <a href="https://github.com/YongJin-Jo/portly-releases/releases/latest/download/appcast.xml">Sparkle Appcast</a>
       </div>
     </div>
@@ -948,21 +987,241 @@
   </div>
 
   <script>
-    // Screenshot switcher & lightbox
+    const I18N = {
+      en: {
+        pageTitle: 'Portly — Native Android File Transfer for macOS',
+        'nav.features': 'Features',
+        'nav.setup': 'Setup',
+        'nav.faq': 'FAQ',
+        'nav.download': 'Download',
+        'hero.title': 'Android file transfer, built for macOS.',
+        'hero.sub': 'Plug in your Android phone and drag files like Finder. No ADB, no USB Debugging, no Electron overhead — just a fast native Mac app.',
+        'hero.releases': 'Release Notes',
+        'tabs.dual': 'Dual-Pane Browser',
+        'tabs.queue': 'Transfer Queue',
+        'tabs.dark': 'Dark Mode',
+        tabNotes: {
+          dual: 'Browse your Mac and Android storage side by side, then drag files directly between panes or Finder.',
+          queue: 'Track multi-gigabyte video and photo batches with real-time throughput, cancel, and per-item retry.',
+          dark: 'Native AppKit tables adapt automatically to macOS Light & Dark Mode with full keyboard navigation.'
+        },
+        'features.title': 'Designed to feel like it shipped with your Mac',
+        'features.sub': 'Everything you need to move photos, 4K clips, and folders between macOS and Android — without touching developer settings.',
+        'features.queue.title': 'Real-time batch transfer queue',
+        'features.queue.desc': 'Queue up entire folders and multi-gigabyte videos over serialized USB MTP. Watch exact byte progress and speed, cancel individual transfers, or retry failed items without starting over.',
+        'features.noadb.title': 'Zero ADB. Zero USB Debugging.',
+        'features.noadb.desc': 'Never dig into Android Developer Options. Unlock your phone, pick <strong>File Transfer</strong> on the USB prompt, and Portly connects right away.',
+        'features.finder.title': 'Native Finder ergonomics',
+        'features.finder.desc': 'Built directly on AppKit <code>NSTableView</code> and SwiftUI. Use standard multi-select shortcuts, inline rename, folder creation, and drag straight to or from Finder windows.',
+        'features.bundle.title': 'Self-contained DMG & Sparkle updates',
+        'features.bundle.desc': '<code>libmtp</code> and <code>libusb</code> are bundled directly inside <code>Portly.app</code> — no Homebrew required. Sparkle 2 checks for EdDSA-signed updates automatically.',
+        'pills.mtp': 'Standard MTP',
+        'pills.noroot': 'No root',
+        'pills.noapp': 'No phone app',
+        'pills.libmtp': 'Bundled libmtp',
+        'pills.eddsa': 'EdDSA Verified',
+        'kbd.multi': 'Multi-select',
+        'kbd.range': 'Range',
+        'kbd.rename': 'Rename',
+        'setup.title': 'Up and running in 30 seconds',
+        'setup.sub': 'Download the disk image, drop it in Applications, and connect your cable.',
+        'setup.s1.title': 'Install the DMG',
+        'setup.s1.desc': 'Download the latest <code>Portly-x.y.z.dmg</code>, open it, and drag <strong>Portly</strong> into your Applications folder.',
+        'setup.s2.title': 'Connect over USB',
+        'setup.s2.desc': 'Unlock your Android device, plug it into your Mac, and choose <strong>File Transfer / Android Auto</strong> in the USB notification.',
+        'setup.s3.title': 'Drag and drop',
+        'setup.s3.desc': 'Close other MTP utilities (such as Android File Transfer or OpenMTP) since MTP allows one active app at a time, then start transferring.',
+        'setup.gatekeeper.title': 'First launch on macOS (Gatekeeper note)',
+        'setup.gatekeeper.desc': 'Portly is currently distributed with ad-hoc signing (not yet Apple Developer notarized). If macOS warns about an unidentified developer on first launch, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. After that first approval, Portly and future Sparkle updates open normally.',
+        'faq.title': 'Frequently asked questions',
+        'faq.q1': 'Do I need to install Homebrew or libmtp first?',
+        'faq.a1': 'No. Release DMGs bundle <code>libmtp</code> and <code>libusb</code> inside <code>Portly.app/Contents/Frameworks</code>, so Portly runs out of the box on any supported Mac without Homebrew.',
+        'faq.q2': 'Does it require USB Debugging or an Android companion app?',
+        'faq.a2': 'No. Portly speaks standard Media Transfer Protocol (MTP) over USB. You only need to unlock your phone and pick “File Transfer” when plugging in the cable.',
+        'faq.q3': 'Which Macs are supported?',
+        'faq.a3': 'Portly currently supports <strong>Apple Silicon Macs (arm64)</strong> running <strong>macOS 14.0 Sonoma or later</strong>.',
+        'faq.q4': 'How do automatic updates work?',
+        'faq.a4': 'Portly uses Sparkle 2 to check for new releases once a day (or anytime via <strong>Portly → Check for Updates…</strong>). Every update is cryptographically verified with an EdDSA signature before installing.',
+        'faq.q5': 'What open-source licenses are included?',
+        'faq.a5': 'Portly dynamically links <code>libmtp</code> and <code>libusb</code> (LGPL 2.1) and uses <code>Sparkle</code> (MIT). Full license texts and LGPL relinking instructions are available inside the app via the <strong>Open Source Licenses</strong> menu item.',
+        'cta.title': 'Ready to ditch clunky Android transfers?',
+        'cta.sub': 'Download Portly and move files between Mac and Android the native way.',
+        'footer.brand': 'Portly — Native Android MTP file transfer for macOS',
+        'footer.repo': 'Releases Repo',
+        'footer.all': 'All Releases',
+        downloadDefault: 'Download for Mac',
+        downloadWithVer: (v) => `Download for Mac (${v})`,
+        metaDefault: 'macOS 14.0+ · Apple Silicon · Free DMG with bundled libmtp',
+        metaWithVer: (v) => `Latest ${v} · macOS 14.0+ · Apple Silicon`
+      },
+      ko: {
+        pageTitle: 'Portly — Mac과 Android를 잇는 네이티브 MTP 파일 전송 앱',
+        'nav.features': '기능',
+        'nav.setup': '설치 안내',
+        'nav.faq': '자주 묻는 질문',
+        'nav.download': '다운로드',
+        'hero.title': 'Mac과 Android, 케이블만 꽂으면 바로 전송합니다.',
+        'hero.sub': 'USB 디버깅도, ADB 설정도 필요 없습니다. Finder처럼 파일을 끌어다 놓고 대용량 영상도 안정적으로 주고받는 macOS 네이티브 앱입니다.',
+        'hero.releases': '릴리스 노트',
+        'tabs.dual': '양면 파일 탐색',
+        'tabs.queue': '일괄 전송 대기열',
+        'tabs.dark': '다크 모드',
+        tabNotes: {
+          dual: 'Mac 폴더와 Android 저장소를 나란히 보고 패널 사이나 Finder로 바로 끌어다 놓을 수 있습니다.',
+          queue: '대용량 4K 영상과 사진 묶음을 대기열에 담아 실시간 속도와 진행률을 확인하고 개별 취소·재시도합니다.',
+          dark: 'AppKit 네이티브 테이블로 구현해 macOS 라이트·다크 모드와 키보드 단축키에 자연스럽게 맞춥니다.'
+        },
+        'features.title': 'Mac 기본 앱처럼 자연스럽게 동작합니다',
+        'features.sub': '개발자 옵션을 건드리지 않고 사진, 4K 영상, 폴더를 빠르게 옮기는 데 필요한 기능만 담았습니다.',
+        'features.queue.title': '실시간 일괄 전송 대기열',
+        'features.queue.desc': '폴더 전체나 대용량 동영상을 USB MTP 직렬 대기열로 안정적으로 전송합니다. 바이트 단위 진행률과 전송 속도를 확인하고, 실패한 항목만 골라 다시 시도할 수 있습니다.',
+        'features.noadb.title': 'ADB 불필요. USB 디버깅 불필요.',
+        'features.noadb.desc': '안드로이드 개발자 옵션을 켤 필요가 없습니다. 휴대폰 잠금을 풀고 USB 알림에서 <strong>파일 전송</strong>만 선택하면 바로 연결됩니다.',
+        'features.finder.title': 'Finder 그대로의 조작감',
+        'features.finder.desc': 'AppKit <code>NSTableView</code>와 SwiftUI로 직접 구현했습니다. 다중 선택 단축키, 인라인 이름 변경, 새 폴더 생성, Finder 창과의 드래그 앤 드롭을 지원합니다.',
+        'features.bundle.title': '추가 설치 없는 DMG & Sparkle 자동 업데이트',
+        'features.bundle.desc': '<code>libmtp</code>와 <code>libusb</code>가 <code>Portly.app</code> 안에 내장되어 Homebrew 없이 바로 실행됩니다. Sparkle 2가 EdDSA 서명된 업데이트를 자동으로 확인합니다.',
+        'pills.mtp': '표준 MTP',
+        'pills.noroot': '루팅 불필요',
+        'pills.noapp': '폰 앱 설치 없음',
+        'pills.libmtp': 'libmtp 내장',
+        'pills.eddsa': 'EdDSA 서명 검증',
+        'kbd.multi': '다중 선택',
+        'kbd.range': '범위 선택',
+        'kbd.rename': '이름 변경',
+        'setup.title': '30초 만에 바로 시작하세요',
+        'setup.sub': 'DMG를 내려받아 Applications에 넣고 케이블만 연결하면 끝입니다.',
+        'setup.s1.title': 'DMG 설치',
+        'setup.s1.desc': '최신 <code>Portly-x.y.z.dmg</code>를 내려받아 열고 <strong>Portly</strong>를 Applications 폴더로 드래그합니다.',
+        'setup.s2.title': 'USB 연결',
+        'setup.s2.desc': 'Android 기기 잠금을 해제하고 Mac에 연결한 뒤 USB 알림에서 <strong>파일 전송 / Android Auto</strong>를 선택합니다.',
+        'setup.s3.title': '드래그 앤 드롭',
+        'setup.s3.desc': 'MTP는 한 번에 하나의 앱만 연결할 수 있으므로 OpenMTP·Android File Transfer가 켜져 있다면 종료한 뒤 전송을 시작하세요.',
+        'setup.gatekeeper.title': 'macOS 처음 실행 시 안내 (Gatekeeper)',
+        'setup.gatekeeper.desc': '현재 배포 빌드는 Apple Developer 공증 전 ad-hoc 서명을 사용합니다. 첫 실행 시 “확인되지 않은 개발자” 경고가 뜨면 <strong>시스템 설정 → 개인정보 보호 및 보안</strong> 하단의 <strong>그래도 열기</strong>를 눌러 주세요. 한 번 허용하면 이후 실행과 자동 업데이트는 경고 없이 열립니다.',
+        'faq.title': '자주 묻는 질문',
+        'faq.q1': 'Homebrew나 libmtp을 먼저 설치해야 하나요?',
+        'faq.a1': '아니요. 릴리스 DMG의 <code>Portly.app/Contents/Frameworks</code> 안에 <code>libmtp</code>와 <code>libusb</code>가 포함되어 있어 별도 설치 없이 바로 실행됩니다.',
+        'faq.q2': 'USB 디버깅이나 Android 전용 앱 설치가 필요한가요?',
+        'faq.a2': '아니요. 표준 USB MTP 프로토콜을 사용하므로 휴대폰 잠금을 해제하고 “파일 전송” 모드만 선택하면 바로 사용할 수 있습니다.',
+        'faq.q3': '어떤 Mac에서 실행되나요?',
+        'faq.a3': '현재 <strong>macOS 14.0 Sonoma 이상</strong>이 설치된 <strong>Apple Silicon Mac (arm64)</strong>을 지원합니다.',
+        'faq.q4': '자동 업데이트는 어떻게 동작하나요?',
+        'faq.a4': 'Sparkle 2가 하루에 한 번 새 버전을 확인하며, 상단 메뉴 <strong>Portly → 업데이트 확인…</strong>으로 직접 확인할 수도 있습니다. 모든 업데이트는 EdDSA 서명을 검증한 뒤 설치됩니다.',
+        'faq.q5': '어떤 오픈소스 라이선스가 포함되어 있나요?',
+        'faq.a5': '<code>libmtp</code>와 <code>libusb</code>(LGPL 2.1)를 동적 링크로 포함하며 <code>Sparkle</code>(MIT)을 사용합니다. 라이선스 전문과 LGPL 교체 안내는 앱 메뉴의 <strong>오픈소스 라이선스</strong>에서 확인할 수 있습니다.',
+        'cta.title': '불편한 Android 파일 전송은 이제 그만.',
+        'cta.sub': 'Portly를 내려받아 Mac과 Android 사이에서 네이티브하게 파일을 주고받으세요.',
+        'footer.brand': 'Portly — macOS 네이티브 Android MTP 파일 전송 앱',
+        'footer.repo': '배포 저장소',
+        'footer.all': '전체 릴리스',
+        downloadDefault: 'macOS용 다운로드',
+        downloadWithVer: (v) => `macOS용 다운로드 (${v})`,
+        metaDefault: 'macOS 14.0 이상 · Apple Silicon · libmtp 내장 무료 DMG',
+        metaWithVer: (v) => `최신 버전 ${v} · macOS 14.0 이상 · Apple Silicon`
+      }
+    };
+
+    let currentLang = 'en';
+    let activeTabKey = 'dual';
+    let latestVersionTag = '';
+
     const tabs = document.querySelectorAll('.seg-btn');
     const shotImg = document.getElementById('shot-img');
     const shotNote = document.getElementById('shot-note');
     const trigger = document.getElementById('shot-trigger');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const langBtns = document.querySelectorAll('.lang-btn');
 
+    function applyLanguage(lang, persist = false) {
+      const dict = I18N[lang] || I18N.en;
+      currentLang = I18N[lang] ? lang : 'en';
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      shotNote.textContent = dict.tabNotes[activeTabKey] || dict.tabNotes.dual;
+
+      document.querySelectorAll('[data-download-label]').forEach((el) => {
+        el.textContent = latestVersionTag ? dict.downloadWithVer(latestVersionTag) : dict.downloadDefault;
+      });
+
+      document.querySelectorAll('[data-release-meta]').forEach((el) => {
+        el.textContent = latestVersionTag ? dict.metaWithVer(latestVersionTag) : dict.metaDefault;
+      });
+
+      langBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.lang === currentLang ? 'true' : 'false');
+      });
+
+      if (persist) {
+        try { localStorage.setItem('portly-lang', currentLang); } catch (_) {}
+      }
+    }
+
+    // 수동 언어 전환
+    langBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
+    });
+
+    // IP 기반 한국 접속자 자동 한국어 전환 (기본 언어는 영어)
+    async function detectCountryCode() {
+      const endpoints = [
+        { url: 'https://api.country.is/', extract: (d) => d && d.country },
+        { url: 'https://ipwho.is/?fields=country_code', extract: (d) => d && d.country_code }
+      ];
+      for (const ep of endpoints) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 2500);
+        try {
+          const res = await fetch(ep.url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const code = ep.extract(data);
+          if (typeof code === 'string' && code.length === 2) {
+            return code.toUpperCase();
+          }
+        } catch (_) {
+          clearTimeout(timer);
+        }
+      }
+      return null;
+    }
+
+    (async function initLanguage() {
+      let saved = null;
+      try { saved = localStorage.getItem('portly-lang'); } catch (_) {}
+      if (saved === 'en' || saved === 'ko') {
+        applyLanguage(saved, false);
+        return;
+      }
+      // 기본값은 영어(en), 한국 IP(KR)로 확인되면 한국어(ko) 자동 적용
+      const country = await detectCountryCode();
+      if (country === 'KR') {
+        applyLanguage('ko', false);
+      }
+    })();
+
+    // 스크린샷 탭 전환 & 라이트박스
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
         tab.setAttribute('aria-selected', 'true');
+        activeTabKey = tab.dataset.tabKey;
         shotImg.src = tab.dataset.src;
         shotImg.alt = `Portly — ${tab.textContent.trim()}`;
-        shotNote.textContent = tab.dataset.note;
+        shotNote.textContent = I18N[currentLang].tabNotes[activeTabKey];
         lightboxImg.src = tab.dataset.src;
       });
     });
@@ -988,7 +1247,7 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    // Hydrate latest DMG download URL and version from GitHub Releases
+    // GitHub Releases 최신 DMG 자동 연결
     (async function fetchLatestRelease() {
       try {
         const res = await fetch('https://api.github.com/repos/YongJin-Jo/portly-releases/releases/latest', {
@@ -1005,16 +1264,10 @@
           });
         }
         if (tag) {
-          document.querySelectorAll('[data-download-label]').forEach((el) => {
-            el.textContent = `Download for Mac (${tag})`;
-          });
-          document.querySelectorAll('[data-release-meta]').forEach((el) => {
-            el.textContent = `Latest ${tag} · macOS 14.0+ · Apple Silicon`;
-          });
+          latestVersionTag = tag;
+          applyLanguage(currentLang, false);
         }
-      } catch (_) {
-        // Fallback to GitHub Releases page when no release exists yet
-      }
+      } catch (_) {}
     })();
   </script>
 </body>
