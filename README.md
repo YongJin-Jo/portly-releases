@@ -1,35 +1,32 @@
-# Portly 배포 저장소
+# Portly Releases
 
-[Portly](https://github.com/YongJin-Jo/portly-releases/releases/latest) 의 설치 파일과 자동 업데이트 목록만 호스팅하는 저장소입니다. 소스 코드는 포함되어 있지 않습니다.
+Official public distribution repository for **Portly** — a native macOS app for transferring files between Mac and Android over USB (MTP) without ADB or USB Debugging. Source code is maintained in a private repository.
 
-## 설치
+- **Official Website**: https://yongjin-jo.github.io/portly-releases/
+- **Downloads**: https://github.com/YongJin-Jo/portly-releases/releases
 
-[Releases](https://github.com/YongJin-Jo/portly-releases/releases/latest) 에서 최신 `Portly-x.y.z.dmg` 를 내려받아 엽니다. Portly 를 Applications 폴더로 드래그하면 설치가 끝납니다.
+## Installation
 
-설치 후에는 앱이 하루 한 번 업데이트를 자동으로 확인합니다. Portly 메뉴의 **업데이트 확인…** 으로 직접 확인할 수도 있습니다.
+1. Download the latest `Portly-x.y.z.dmg` from [Releases](https://github.com/YongJin-Jo/portly-releases/releases/latest).
+2. Open the DMG and drag **Portly** into your `Applications` folder.
+3. Unlock your Android device, connect via USB, and select **File Transfer / Android Auto**.
 
-### 준비물
+`libmtp` and `libusb` are bundled inside `Portly.app`, so no Homebrew installation is required.
 
-Portly 는 MTP 통신에 `libmtp` 를 사용합니다.
+### First Launch (macOS Gatekeeper)
 
-```sh
-brew install libmtp
-```
+Current builds use ad-hoc signing and are not yet notarized with an Apple Developer ID. If macOS displays an "Unidentified Developer" warning on first launch, open **System Settings → Privacy & Security** and click **Open Anyway**. Subsequent launches and Sparkle updates will open without warning.
 
-### 처음 실행할 때 경고가 뜨는 경우
+## Release Assets
 
-현재 빌드는 Apple Developer ID 서명과 공증을 거치지 않았습니다. 처음 실행할 때 "확인되지 않은 개발자" 경고가 나오면 **시스템 설정 → 개인정보 보호 및 보안** 으로 이동해 하단의 **그래도 열기** 를 누르세요. 한 번 실행한 뒤에는 경고 없이 열리며, 이후 업데이트도 경고 없이 설치됩니다.
+| File | Description |
+|------|-------------|
+| `Portly-x.y.z.dmg` | macOS disk image with bundled `libmtp` and `libusb` |
+| `appcast.xml` | EdDSA-signed Sparkle 2 update feed |
 
-## 각 릴리스에 포함되는 파일
+Portly checks `releases/latest/download/appcast.xml` daily (or manually via **Portly → Check for Updates…**).
 
-| 파일 | 설명 |
-|------|------|
-| `Portly-x.y.z.dmg` | 설치용 디스크 이미지 |
-| `appcast.xml` | Sparkle 자동 업데이트 목록 (EdDSA 서명 포함) |
+## System Requirements
 
-앱은 항상 `releases/latest/download/appcast.xml` 을 읽으므로 두 파일이 모든 릴리스에 함께 올라갑니다.
-
-## 시스템 요구 사항
-
-- macOS 14.0 이상
+- macOS 14.0 (Sonoma) or later
 - Apple Silicon (arm64)
