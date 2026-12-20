@@ -13,9 +13,9 @@ Official public distribution repository for **Portly** — a native macOS app fo
 
 `libmtp` and `libusb` are bundled inside `Portly.app`, so no Homebrew installation is required.
 
-### First Launch (macOS Gatekeeper)
+### Code Signing & Notarization
 
-Current builds use ad-hoc signing and are not yet notarized with an Apple Developer ID. If macOS displays an "Unidentified Developer" warning on first launch, open **System Settings → Privacy & Security** and click **Open Anyway**. Subsequent launches and Sparkle updates will open without warning.
+Releases are signed with an **Apple Developer ID Application** certificate (Hardened Runtime) and notarized/stapled by Apple, so Portly launches cleanly on macOS without Gatekeeper warnings.
 
 ## Release Assets
 
